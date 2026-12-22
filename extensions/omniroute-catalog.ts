@@ -1,4 +1,7 @@
 import { readFile } from "node:fs/promises";
+import { join, sep } from "node:path";
+import { pathToFileURL } from "node:url";
+import { getAgentDir } from "@earendil-works/pi-coding-agent";
 import type { ExtensionAPI, ExtensionContext, ProviderModelConfig } from "@earendil-works/pi-coding-agent";
 import type { Provider } from "@earendil-works/pi-ai";
 import { createProvider, openAICompletionsApi } from "@earendil-works/pi-ai/compat";
@@ -11,23 +14,24 @@ import {
 } from "./omniroute-catalog-core.mjs";
 
 const PROVIDER_ID = "omniroute";
-const CONFIG_PATH = new URL("../omniroute.json", import.meta.url);
+const AGENT_DIR = pathToFileURL(join(getAgentDir(), sep));
+const CONFIG_PATH = new URL("omniroute.json", AGENT_DIR);
 const SHARED_CONFIG_CANDIDATES = [
   CONFIG_PATH,
-  new URL("../../../../home/public/Config_Pi_Agent/omniroute.json", import.meta.url),
+  new URL("file:///home/public/Config_Pi_Agent/omniroute.json"),
 ];
 const PROFILE_CONFIG_PATHS: Record<string, URL[]> = {
   localhost: [
-    new URL("../localhost/omniroute.json", import.meta.url),
-    new URL("../../../../home/public/Config_Pi_Agent/localhost/omniroute.json", import.meta.url),
+    new URL("localhost/omniroute.json", AGENT_DIR),
+    new URL("file:///home/public/Config_Pi_Agent/localhost/omniroute.json"),
   ],
   lan: [
-    new URL("../lan/omniroute.json", import.meta.url),
-    new URL("../../../../home/public/Config_Pi_Agent/lan/omniroute.json", import.meta.url),
+    new URL("lan/omniroute.json", AGENT_DIR),
+    new URL("file:///home/public/Config_Pi_Agent/lan/omniroute.json"),
   ],
   zerotier: [
-    new URL("../zerotier/omniroute.json", import.meta.url),
-    new URL("../../../../home/public/Config_Pi_Agent/zerotier/omniroute.json", import.meta.url),
+    new URL("zerotier/omniroute.json", AGENT_DIR),
+    new URL("file:///home/public/Config_Pi_Agent/zerotier/omniroute.json"),
   ],
 };
 

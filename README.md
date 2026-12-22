@@ -5,11 +5,16 @@ Estensione per [pi](https://github.com/earendil-works/pi-coding-agent): registra
 ## Installazione
 
 ```sh
-cp extensions/omniroute-catalog* ~/.pi/agent/extensions/
-cp -n omniroute.example.json ~/.pi/agent/omniroute.json
+pi install git:github.com/donatopepe/pi-omniroute-catalog
 ```
 
-Imposta `baseUrl` e `apiKey` in `~/.pi/agent/omniroute.json`, poi esegui `/reload` in pi.
+Il repository è privato: serve l'accesso Git a GitHub (`gh auth login && gh auth setup-git`).
+
+Crea `~/.pi/agent/omniroute.json` partendo da [omniroute.example.json](omniroute.example.json), imposta `baseUrl` e `apiKey`, poi esegui `/reload` in pi.
+
+Se hai già copiato i file in `~/.pi/agent/extensions/`, rimuovi le copie `omniroute-catalog*` prima di installare.
+
+Aggiornamento: `pi update git:github.com/donatopepe/pi-omniroute-catalog`
 
 ## Comandi
 
