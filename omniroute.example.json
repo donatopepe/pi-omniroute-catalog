@@ -1,0 +1,13 @@
+{
+  "Omniroute-Local": {
+    "enabled": true,
+    "baseUrl": "http://localhost:20128/v1",
+    "api": "openai-completions",
+    "apiKey": "YOUR_OMNIROUTE_API_KEY",
+    "requestTimeoutMs": 15000,
+    "contextWindowFallback": 128000,
+    "maxTokensFallback": 16384,
+    "persistCatalog": true,
+    "refreshOnStartup": true
+  }
+}
